@@ -54,3 +54,7 @@ python3 scripts/cost_model.py model.json
 - **App Store:** the feed returns at most the 500 most recent reviews per country.
 - **Estimates:** without real user data, session length, retention and cost figures are estimates, and the skill asks Claude to label them that way.
 - **Prices:** the cost script contains none. Claude looks up current prices for each review.
+
+## License
+
+[MIT](LICENSE)
