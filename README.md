@@ -1,56 +1,56 @@
 # product-teardown
 
-Claude Code için bir skill. Bir uygulamanın kodunu okur ve ürünü **kullanıcı gözünden** değerlendirir: neyi eksik, insanlar geri gelir mi, öder mi, neden batabilir, sırada ne yapılmalı.
+A [Claude Code](https://claude.com/claude-code) skill that reads your app's code and reviews the **product**, not the code. It answers the questions a founder has before launch: what is missing, will people come back, will they pay, why might this fail, and what should I do next?
 
-## Ne üretir
+## What you get
 
-- Başlık başlık 1-10 puan ve her puanın gerekçesi
-- Rakip karşılaştırması ve uygulamanın sahiplenebileceği fark
-- Rakiplerin App Store ve Google Play yorumlarından kullanıcıların neyi beğenmediği
-- İlk kullanım, oturum süresi, geri dönüş ve ödeme isteği değerlendirmesi
-- Fiyat önerisi
-- İyileştirmelerin teknik maliyeti: 1.000, 10.000 ve 100.000 kullanıcıda aylık gider (Firebase, yapay zekâ ve diğer servisler)
-- Yayını engelleyen güvenlik ve mağaza sorunları
-- Etki ve emeğe göre sıralanmış yol haritası
+- A 1-10 score for each area, with the reason and what would raise it
+- A comparison with rivals, and the one position your app could credibly own
+- What rivals' users complain about, taken from their store reviews
+- A walk through the first run: steps, time to first value, where people will quit
+- A pricing proposal: what is free, what is paid, and at what price
+- The monthly running cost of the suggested improvements at 1,000, 10,000 and 100,000 users, covering the services you use (Firebase, AI models and so on)
+- Security and store-rule problems that could block your release
+- A roadmap ranked by impact and effort
 
-Yalnızca okur; projende hiçbir şeyi değiştirmez.
+The skill tells Claude to work read-only, so your project's files stay as they are. The report is written in the language you use with Claude.
 
-## Kurulum
+## Install
 
 ```bash
 git clone https://github.com/ugursaatci/product-teardown.git ~/.claude/skills/product-teardown
 ```
 
-Güncellemek için aynı klasörde `git pull`.
+To update, run `git pull` in that folder.
 
-## Kullanım
+## Use
 
-Analiz edilecek projede Claude Code'u aç:
+Open Claude Code in the project you want reviewed:
 
 ```
 /product-teardown
-/product-teardown yalnızca fiyatlandırma ve maliyet
+/product-teardown pricing and costs only
 ```
 
-"Projemi kullanıcı gözünden analiz et" gibi bir cümle de yeterli.
+You can also just ask, for example "What is my app missing from a user's point of view?"
 
-## Betikler
+## Scripts
 
-İkisi de tek başına çalışır. Python 3 dışında bir şey ve API anahtarı gerekmez.
+The skill runs these two scripts itself, but they also work on their own. They need Python 3 and no API key.
 
 ```bash
-# Rakip yorumları
+# Rival reviews
 python3 scripts/store_reviews.py find "memrise"
-python3 scripts/store_reviews.py ios 635966718 --countries tr,us --pages 3 --max-stars 3
-python3 scripts/store_reviews.py play com.duolingo --countries TR --lang tr
+python3 scripts/store_reviews.py ios 635966718 --countries us,tr --pages 3 --max-stars 3
+python3 scripts/store_reviews.py play com.duolingo --countries US --lang en
 
-# Maliyet tablosu (girdi biçimi için --help)
+# Cost table (see --help for the input format)
 python3 scripts/cost_model.py model.json
 ```
 
-## Sınırları
+## Limits
 
-- Google Play'in herkese açık bir yorum beslemesi yok. Betik yalnızca mağaza sayfasında görünen birkaç yorumu alır; Google sayfayı değiştirirse hiç almayabilir.
-- App Store beslemesi ülke başına en fazla son 500 yorumu verir.
-- Süre, geri dönüş ve maliyet sayıları gerçek kullanıcı verisi yoksa tahmindir. Rapor bunları işaretler.
-- Maliyet betiğinde fiyat yazmaz; güncel fiyatlar her analizde yeniden aranır.
+- **Google Play:** there is no public review feed, so the script reads only the few reviews shown on the store page. It may return none if Google changes that page.
+- **App Store:** the feed returns at most the 500 most recent reviews per country.
+- **Estimates:** without real user data, session length, retention and cost figures are estimates, and the skill asks Claude to label them that way.
+- **Prices:** the cost script contains none. Claude looks up current prices for each review.
